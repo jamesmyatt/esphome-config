@@ -6,7 +6,7 @@ esphome:
   comment: TYSW-012 Round Universal Remote Control
 
 packages:
-  - !include ../tywe3/base.yaml
+  - !include ../tywe3s/base.yaml
   - !include
     file: board.yaml
     vars:
