@@ -31,11 +31,11 @@ indent_style = tab
 [*.{kicad_pcb,kicad_sch,kicad_pro,kicad_mod,kicad_sym}]
 indent_style = tab
 trim_trailing_whitespace = false
-insert_final_newline = true
-end_of_line = crlf
+insert_final_newline = unset
+end_of_line = unset
 
 [sym-lib-table]
 indent_style = tab
 trim_trailing_whitespace = false
-insert_final_newline = true
-end_of_line = crlf
+insert_final_newline = unset
+end_of_line = unset
