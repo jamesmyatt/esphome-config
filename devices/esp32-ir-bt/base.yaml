@@ -8,5 +8,5 @@ esphome:
 packages:
   - !include ../../packages/common/base.yaml
   - !include ../../packages/wifi/sensors.yaml
-  - !include ../../package/bt-proxy/esp32.yaml
+  - !include ../../packages/bt-proxy/esp32.yaml
   - !include ../../boards/esp_ir_tr/esp32_ir_tr_wifi_v1_1.yaml
