@@ -1,14 +1,15 @@
 # ESP IR Transceiver
 
-## [ESP32-IR-TR-WIFI-v1.1](esp32_ir_tr_wifi_v1_1.yaml)
+## ESP32-IR-TR-WIFI-v1.1
 
 Minimal IR RX/TX board with ESP32 classic.
 Suitable for both IR and Bluetooth proxy.
 
-- [Config](esp32_ir_tr_wifi_v1_1.yaml)
-- [Schematic](esp32-v1_1/esp32_ir_tr_wifi.pdf) - reverse engineered
+![Front](esp32-v1_1/front.png)
 
-![ESP32-IR-TR-WIFI-v1.1 photo with annotations](esp32_ir_tr_wifi_v1_1_annotated.png)
+- [Config](esp32_ir_tr_wifi_v1_1.yaml)
+- [Annotated photo](esp32-v1_1/annotated.png)
+- [Schematic](esp32-v1_1/esp32_ir_tr_wifi.pdf) - reverse engineered
 
 **Notes**
 
