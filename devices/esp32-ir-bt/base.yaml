@@ -1,8 +1,8 @@
 esphome:
   name: esp32-ir-bt
-  friendly_name: ESP32_IR_BT
+  friendly_name: IR BT Bridge
   name_add_mac_suffix: true
-  comment: ESP32 IR BT Proxy
+  comment: Infrared and Bluetooth Proxy (esp32)
   min_version: 2026.9.0
 
 packages:
@@ -10,3 +10,6 @@ packages:
   - !include ../../packages/wifi/sensors.yaml
   - !include ../../packages/bt-proxy/esp32.yaml
   - !include ../../boards/esp_ir_tr/esp32_ir_tr_wifi_v1_1.yaml
+
+uart:
+  - id: !remove bus_uart0 # Keep for logger

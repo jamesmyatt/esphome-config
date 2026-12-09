@@ -1,7 +1,7 @@
 # ESP32_IR_TR_WIFI_V1.1
 # (303ESP32IR1)
 #
-# SoC is ESP32-32E-N4
+# Module: ESP32-32E N4
 
 defaults:
   ir_tx_pin_number: GPIO4
@@ -30,3 +30,7 @@ uart:
     tx_pin: GPIO1
     rx_pin: GPIO3
     baud_rate: 115200
+
+remote_transmitter:
+  - id: !extend ir_tx
+    non_blocking: true
