@@ -1,0 +1,14 @@
+esphome:
+  project:
+    name: "jamesmyatt.esp32-ir-bt"
+    version: "1.0.0"
+
+dashboard_import:
+  package_import_url: github://jamesmyatt/esphome-config/devices/esp32-ir-bt/base.yaml@main
+  import_full_config: false
+
+packages:
+  - !include base.yaml
+  - !include ../../packages/wifi/captive_portal.yaml
+
+improv_serial:
