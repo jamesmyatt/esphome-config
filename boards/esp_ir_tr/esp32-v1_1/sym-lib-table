@@ -1,0 +1,3 @@
+(sym_lib_table
+	(lib (name "esp32_ir")(type "KiCad")(uri "${KIPRJMOD}/esp32_ir.kicad_sym")(options "")(descr "ESP32 IR board parts"))
+)

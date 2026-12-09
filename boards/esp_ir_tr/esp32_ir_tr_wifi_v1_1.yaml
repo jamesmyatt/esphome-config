@@ -1,0 +1,32 @@
+# ESP32_IR_TR_WIFI_V1.1
+# (303ESP32IR1)
+#
+# SoC is ESP32-32E-N4
+
+defaults:
+  ir_tx_pin_number: GPIO4
+  ir_rx_pin_number: GPIO14
+
+esphome:
+  comment: ESP32 IR Transceiver
+
+esp32:
+  variant: esp32
+
+packages:
+  - !include
+    file: ../../packages/remote/ir_rx.yaml
+    vars:
+      ir_rx_pin:
+        number: ${ir_rx_pin_number}
+        inverted: true
+  - !include
+    file: ../../packages/remote/ir_tx.yaml
+    vars:
+      ir_tx_pin: ${ir_tx_pin_number}
+
+uart:
+  - id: bus_uart0
+    tx_pin: GPIO1
+    rx_pin: GPIO3
+    baud_rate: 115200

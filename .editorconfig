@@ -26,3 +26,16 @@ indent_style = tab
 
 [Makefile]
 indent_style = tab
+
+# KiCad writes these itself; never reformat them.
+[*.{kicad_pcb,kicad_sch,kicad_pro,kicad_mod,kicad_sym}]
+indent_style = tab
+trim_trailing_whitespace = false
+insert_final_newline = true
+end_of_line = crlf
+
+[sym-lib-table]
+indent_style = tab
+trim_trailing_whitespace = false
+insert_final_newline = true
+end_of_line = crlf
