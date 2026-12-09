@@ -12,3 +12,6 @@ packages:
   - !include ../../packages/wifi/captive_portal.yaml
 
 improv_serial:
+
+esp32_improv:
+  authorizer: none
