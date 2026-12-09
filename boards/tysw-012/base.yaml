@@ -1,6 +1,6 @@
 # UF0-R1 / TYSW_012_ZK_MAIN_V1.1
 # https://developer.tuya.com/en/docs/iot/tysw012-round-universal-remote-control?id=K9lnm617oupeb
-# https://developer.tuya.com/en/docs/iot/wifie3smodule
+# https://developer.tuya.com/en/docs/iot/wifie3smodule?id=K9605ua1cx9tv
 
 esphome:
   comment: TYSW-012 Round Universal Remote Control
