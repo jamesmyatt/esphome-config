@@ -8,6 +8,7 @@ This repo is divided as follows:
 - **Boards**: Bare MCU modules and dev kits
 - **Packages**: Reusable building blocks for features.
 - **Devices**: Complete device configurations
+- **Images**: Pixel-art images and animations for displays
 
 ## Inspiration
 
