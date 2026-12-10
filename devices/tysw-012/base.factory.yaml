@@ -4,11 +4,11 @@ esphome:
     version: "2.0.0"
 
 dashboard_import:
-  package_import_url: github://jamesmyatt/esphome-config/devices/remote/tysw-012.yaml@main
+  package_import_url: github://jamesmyatt/esphome-config/devices/tysw-012/base.yaml@main
   import_full_config: false
 
 packages:
-  - !include tysw-012.yaml
+  - !include base.yaml
   - !include ../../packages/wifi/captive_portal.yaml
 
 improv_serial:

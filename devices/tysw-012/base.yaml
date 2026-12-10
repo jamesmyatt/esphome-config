@@ -1,6 +1,5 @@
 # UF0-R1 / TYSW_012_ZK_MAIN_V1.1
-# https://developer.tuya.com/en/docs/iot/tysw012-round-universal-remote-control
-# https://developer.tuya.com/en/docs/iot/wifie3smodule
+# https://developer.tuya.com/en/docs/iot/tysw012-round-universal-remote-control?id=K9lnm617oupeb
 # https://templates.blakadder.com/ytf_ir_bridge.html
 
 esphome:
@@ -13,5 +12,4 @@ esphome:
 packages:
   - !include ../../packages/common/base.yaml
   - !include ../../packages/wifi/sensors.yaml
-  - !include ../../boards/tywe3s/base.yaml
-  - !include ../../packages/remote/tysw-012.yaml
+  - !include ../../boards/tysw-012/base.yaml

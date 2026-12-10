@@ -1,24 +1,23 @@
-# Board from https://developer.tuya.com/en/docs/iot/tysw012-round-universal-remote-control
+# Board from https://developer.tuya.com/en/docs/iot/tysw012-round-universal-remote-control?id=K9lnm617oupeb
 
 defaults:
   ir_tx_pin_number: GPIO14
   ir_rx_pin_number: GPIO5
   key_pin: GPIO13
   led_pin: GPIO4
-  pwm_platform: esp8266_pwm
 
 esphome:
   comment: TYSW-012 Round Universal Remote Control
 
 packages:
   - !include
-    file: ir_rx.yaml
+    file: ../../packages/remote/ir_rx.yaml
     vars:
       ir_rx_pin:
         number: ${ir_rx_pin_number}
         inverted: true
   - !include
-    file: ir_tx.yaml
+    file: ../../packages/remote/ir_tx.yaml
     vars:
       ir_tx_pin: ${ir_tx_pin_number}
 
@@ -33,7 +32,7 @@ binary_sensor:
 
 output:
   - id: out_led
-    platform: ${pwm_platform}
+    platform: esp8266_pwm
     pin:
       number: ${led_pin}
 

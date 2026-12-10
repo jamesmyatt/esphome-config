@@ -22,3 +22,11 @@ wheels/
 
 # ESPHome
 .esphome/
+
+# KiCad transients
+*-backups/
+*.kicad_prl
+fp-info-cache
+.history/
+*.lck
+~*
