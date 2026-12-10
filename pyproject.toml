@@ -5,7 +5,12 @@ description = "ESPHome configuration packages and devices."
 readme = "README.md"
 authors = [{ name = "James Myatt", email = "james@jamesmyatt.co.uk" }]
 requires-python = ">=3.14"
-dependencies = ["esphome~=2026.10.1"]
+dependencies = ["esphome~=2026.11.3"]
 
 [dependency-groups]
 dev = ["pre-commit>=4.6.2"]
+
+[tool.uv]
+# Skip Intel macOS: esphome 2026.11.x pins cryptography==50.0.2 there,
+# but its pinned aioesphomeapi requires cryptography<49, so it can't resolve.
+environments = ["sys_platform != 'darwin' or platform_machine != 'x86_64'"]
