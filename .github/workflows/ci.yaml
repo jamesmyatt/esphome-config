@@ -95,8 +95,8 @@ jobs:
         with:
           name: firmware-${{ steps.build.outputs.name }}
           path: |
-            ${{ steps.build.outputs.dir }}/.esphome/build/*/.pioenvs/*/firmware.factory.bin
-            ${{ steps.build.outputs.dir }}/.esphome/build/*/.pioenvs/*/firmware.ota.bin
+            ${{ steps.build.outputs.dir }}/.esphome/build/**/firmware.factory.bin
+            ${{ steps.build.outputs.dir }}/.esphome/build/**/firmware.ota.bin
           include-hidden-files: true
           if-no-files-found: error
           # 0 = repository default
