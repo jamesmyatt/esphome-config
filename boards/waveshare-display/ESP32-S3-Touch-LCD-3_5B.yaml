@@ -48,12 +48,10 @@ psram:
   speed: 80MHz
   ignore_not_found: false # enable aggressive optimisations
 
-logger:
-  hardware_uart: USB_SERIAL_JTAG # Native USB
-
 # Buses
 uart:
-  - id: bus_uart0 # UART bus on PIN_OUT header
+  - # !remove this when using UART0 for logger
+    id: bus_uart0 # UART bus on PIN_OUT header
     tx_pin: GPIO43
     rx_pin: GPIO44
     baud_rate: 115200
