@@ -81,3 +81,23 @@ jobs:
         env:
           DEVICE: ${{ matrix.device }}
         run: uv run --locked esphome compile "$DEVICE"
+
+      - name: Collect firmware
+        id: build
+        env:
+          DEVICE: ${{ matrix.device }}
+        run: |
+          dir=$(dirname "$DEVICE")
+          out="$RUNNER_TEMP/firmware"
+          mkdir -p "$out"
+          find "$dir/.esphome/build" \( -name firmware.factory.bin -o -name firmware.ota.bin \) -exec cp {} "$out" \;
+          echo "name=$(basename "$dir")" >> "$GITHUB_OUTPUT"
+          echo "out=$out" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: firmware-${{ steps.build.outputs.name }}
+          path: ${{ steps.build.outputs.out }}
+          if-no-files-found: error
+          # 0 = repository default
+          retention-days: ${{ github.event_name == 'pull_request' && 7 || 0 }}
