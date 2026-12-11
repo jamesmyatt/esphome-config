@@ -1,4 +1,6 @@
 # https://www.waveshare.com/wiki/ESP32-C3-Zero
+# https://www.espboards.dev/esp32/esp32-c3-zero/
+# https://mischianti.org/waveshare-esp32-c3-zero-high-resolution-pinout-datasheet-and-specs/
 # Chip is (usually) ESP32-C3FN4
 
 esphome:
@@ -11,7 +13,8 @@ esp32:
 
 # Buses
 uart:
-  - id: bus_uart0 # on RX/TX pins
+  - # !remove this when using UART0 for logger
+    id: bus_uart0 # on RX/TX pins
     tx_pin: GPIO21
     rx_pin: GPIO20
     baud_rate: 115200

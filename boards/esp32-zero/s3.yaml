@@ -1,4 +1,6 @@
 # https://www.waveshare.com/wiki/ESP32-S3-Zero
+# https://www.espboards.dev/esp32/esp32-s3-zero/
+# https://mischianti.org/waveshare-esp32-s3-zero-high-resolution-datasheet-pinout-and-specs/
 # Chip is ESP32-S3FH4R2
 # 4MB Flash (Quad SPI), 2MB PSRAM (Quad SPI)
 
@@ -17,7 +19,3 @@ packages:
       rgb_pin: GPIO21
 
 # Note that bus_uart0 doesn't have onboard USB bridge
-
-logger:
-  # Use native USB
-  hardware_uart: USB_SERIAL_JTAG

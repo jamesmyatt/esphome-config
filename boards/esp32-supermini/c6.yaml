@@ -19,7 +19,8 @@ esp32:
 
 # Buses
 uart:
-  - id: bus_uart0 # on RX/TX pins
+  - # !remove this when using UART0 for logger
+    id: bus_uart0 # on RX/TX pins
     tx_pin: GPIO16
     rx_pin: GPIO17
     baud_rate: 115200
@@ -40,7 +41,7 @@ binary_sensor:
 
 # Lights
 output:
-  - id: out_blue
+  - id: out_led
     platform: ledc
     pin:
       number: GPIO15
@@ -48,10 +49,10 @@ output:
     frequency: 4882Hz # 14-bit
 
 light:
-  - id: led_blue
+  - id: led_led
     platform: monochromatic
-    output: out_blue
-    name: "Blue"
+    output: out_led
+    name: "LED"
     restore_mode: ALWAYS_OFF
     entity_category: config
   - id: led_builtin
