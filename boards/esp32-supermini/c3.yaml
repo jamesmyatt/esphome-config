@@ -1,9 +1,19 @@
+# https://www.espboards.dev/esp32/esp32-c3-super-mini/
+# https://mischianti.org/esp32-c3-super-mini-high-resolution-pinout-datasheet-and-specs/
 # Chip is (usually) ESP32-C3FN4
 
 esp32:
   variant: esp32c3
   framework:
     type: esp-idf
+
+# Buses
+uart:
+  - # !remove this when using UART0 for logger
+    id: bus_uart0 # on RX/TX pins
+    tx_pin: GPIO21
+    rx_pin: GPIO20
+    baud_rate: 115200
 
 # Sensors
 binary_sensor:
