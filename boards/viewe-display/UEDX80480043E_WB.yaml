@@ -26,13 +26,10 @@ psram:
   speed: 80MHz
   ignore_not_found: false # enable aggressive optimisations
 
-logger:
-  # Use USB bridge
-  hardware_uart: UART0
-
 # Buses
 uart:
-  - id: bus_uart0 # on RX/TX pins and USB bridge
+  - # !remove this when using UART0 for logger
+    id: bus_uart0 # on RX/TX pins and USB bridge
     tx_pin: GPIO43
     rx_pin: GPIO44
     baud_rate: 115200

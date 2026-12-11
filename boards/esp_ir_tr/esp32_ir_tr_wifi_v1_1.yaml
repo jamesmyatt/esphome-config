@@ -26,7 +26,8 @@ packages:
       ir_tx_pin: ${ir_tx_pin_number}
 
 uart:
-  - id: bus_uart0
+  - # !remove this when using UART0 for logger
+    id: bus_uart0
     tx_pin: GPIO1
     rx_pin: GPIO3
     baud_rate: 115200
