@@ -1,7 +1,7 @@
 esphome:
   project:
     name: "jamesmyatt.esp32-ir-bt"
-    version: "1.0.0"
+    version: "1.1.0"
 
 dashboard_import:
   package_import_url: github://jamesmyatt/esphome-config/devices/esp32-ir-bt/base.yaml@main
@@ -14,4 +14,4 @@ packages:
 improv_serial:
 
 improv_ble:
-  authorizer: none
+  authorizer: btn_boot # header only

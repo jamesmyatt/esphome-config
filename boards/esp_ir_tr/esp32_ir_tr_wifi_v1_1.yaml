@@ -34,4 +34,18 @@ uart:
 
 remote_transmitter:
   - id: !extend ir_tx
-    non_blocking: true
+    non_blocking: true # for esp32
+
+binary_sensor:
+  - id: btn_boot
+    platform: gpio
+    pin:
+      number: GPIO0
+      mode: INPUT # physical pullup
+      inverted: true
+      ignore_strapping_warning: true
+    name: "Boot"
+    filters:
+      - delayed_off: 10ms # debounce
+    entity_category: diagnostic
+    disabled_by_default: true # header only
