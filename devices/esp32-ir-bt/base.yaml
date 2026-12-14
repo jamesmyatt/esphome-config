@@ -13,3 +13,13 @@ packages:
 
 uart:
   - id: !remove bus_uart0 # Keep for logger
+
+sensor:
+  - id: temp_internal
+    platform: internal_temperature
+    name: "Internal Temperature"
+    disabled_by_default: true
+
+web_server:
+  include_internal: true
+  version: 2
