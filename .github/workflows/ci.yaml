@@ -82,18 +82,22 @@ jobs:
           DEVICE: ${{ matrix.device }}
         run: uv run --locked esphome compile "$DEVICE"
 
-      - name: Name artifact
-        id: name
+      - name: Locate build
+        id: build
         env:
           DEVICE: ${{ matrix.device }}
-        run: echo "name=$(basename "$DEVICE" .factory.yaml)" >> "$GITHUB_OUTPUT"
+        run: |
+          dir=$(dirname "$DEVICE")
+          echo "dir=$dir" >> "$GITHUB_OUTPUT"
+          echo "name=$(basename "$dir")" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v7
         with:
-          name: firmware-${{ steps.name.outputs.name }}
+          name: firmware-${{ steps.build.outputs.name }}
           path: |
-            devices/**/.esphome/build/*/.pioenvs/*/firmware.factory.bin
-            devices/**/.esphome/build/*/.pioenvs/*/firmware.ota.bin
+            ${{ steps.build.outputs.dir }}/.esphome/build/*/.pioenvs/*/firmware.factory.bin
+            ${{ steps.build.outputs.dir }}/.esphome/build/*/.pioenvs/*/firmware.ota.bin
+          include-hidden-files: true
           if-no-files-found: error
           # 0 = repository default
           retention-days: ${{ github.event_name == 'pull_request' && 7 || 0 }}
