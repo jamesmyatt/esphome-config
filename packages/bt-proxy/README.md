@@ -4,6 +4,8 @@ Configuration packages related to ESPHome Bluetooth Proxies
 
 See <https://github.com/esphome/bluetooth-proxies>.
 
+See also <https://github.com/agittins/bermuda/wiki/ESPHome-Configurations>.
+
 ## Example
 
 ```yml
