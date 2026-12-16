@@ -11,9 +11,12 @@ packages:
 
 esphome:
   comment: Bluetooth Proxy (esp32-c3)
+  min_version: 2026.8.0 # for dynamic BLE scan window
 
 esp32:
   variant: esp32c3
+  # Extend the watchdog timeout
+  watchdog_timeout: 10s # default 5s
   framework:
     sdkconfig_options:
       # @grigi found in testing that these options resulted in better responsiveness
@@ -21,8 +24,6 @@ esp32:
       CONFIG_BT_BLE_42_FEATURES_SUPPORTED: y
       # Also enable this on any derivative boards (S2, C3 etc) but not the original ESP32
       CONFIG_BT_BLE_50_FEATURES_SUPPORTED: y
-      # Extend the watchdog timeout, so the device reboots if the device appears locked up for over 10 seconds
-      CONFIG_ESP_TASK_WDT_TIMEOUT_S: "10"
 
 api:
   # Only enable BLE tracking when wifi is up and api is connected

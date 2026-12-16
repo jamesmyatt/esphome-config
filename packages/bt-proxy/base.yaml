@@ -10,7 +10,7 @@ defaults:
 
 esphome:
   comment: Bluetooth Proxy
-  min_version: 2025.8.0
+  min_version: 2026.8.0 # for dynamic BLE scan window
 
 esp32:
   framework:
@@ -27,14 +27,6 @@ esp32_ble:
 esp32_ble_tracker:
   scan_parameters:
     active: true # send scan-request packets to gather more info, like device name for some devices
-
-    # How long to spend on each advert channel
-    interval: 320ms # default 320ms
-
-    # How long to actually "listen" in each interval. Reduce this if device is unstable.
-    # If the device cannot keep up or becomes unstable, reduce the "window" setting. This may be
-    # required if your device is controlling other sensors or doing PWM for lights etc.
-    window: 300ms # default 30ms
 
 bluetooth_proxy:
   active: true # allows outbound connections from HA to devices
