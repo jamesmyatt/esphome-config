@@ -19,7 +19,3 @@ sensor:
     platform: internal_temperature
     name: "Internal Temperature"
     disabled_by_default: true
-
-web_server:
-  include_internal: true
-  version: 2
