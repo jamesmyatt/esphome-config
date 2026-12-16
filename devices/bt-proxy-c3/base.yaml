@@ -1,0 +1,21 @@
+esphome:
+  name: esp32-bt-c3
+  friendly_name: BT Proxy
+  name_add_mac_suffix: true
+  comment: Bluetooth Proxy (esp32-c3)
+  min_version: 2026.9.0
+
+packages:
+  - !include ../../packages/common/base.yaml
+  - !include ../../packages/wifi/sensors.yaml
+  - !include ../../boards/esp32-supermini/c3.yaml
+  - !include ../../packages/bt-proxy/esp32c3.yaml
+
+uart:
+  - id: !remove bus_uart0 # Not used
+
+sensor:
+  - id: temp_internal
+    platform: internal_temperature
+    name: "Internal Temperature"
+    disabled_by_default: true
