@@ -2,7 +2,7 @@ esphome:
   project:
     name: "jamesmyatt.esp32-bt-c3"
     version: "1.0.0"
-  min_version: 2026.10.0 # for improv_ble
+  min_version: 2026.11.0 # for joinable AP while BLE scanning
 
 dashboard_import:
   package_import_url: github://jamesmyatt/esphome-config/devices/bt-proxy-c3/base.yaml@main

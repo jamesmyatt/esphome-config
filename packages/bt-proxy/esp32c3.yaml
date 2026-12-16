@@ -11,7 +11,6 @@ packages:
 
 esphome:
   comment: Bluetooth Proxy (esp32-c3)
-  min_version: 2026.8.0 # for dynamic BLE scan window
 
 esp32:
   variant: esp32c3
