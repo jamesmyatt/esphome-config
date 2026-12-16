@@ -3,6 +3,8 @@ defaults:
   ir_rx_id: ir_rx
   ir_rx_pin: null
 
+api: # for proxy
+
 remote_receiver:
   - id: ${ir_rx_id}
     pin: ${ir_rx_pin}

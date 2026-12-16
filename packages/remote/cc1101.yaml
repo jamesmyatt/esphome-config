@@ -12,6 +12,8 @@ defaults:
   cc1101_gdo0_pin: null
   cc1101_gdo2_pin: null
 
+api: # for proxy
+
 cc1101:
   - id: ${cc1101_id}
     spi_id: ${cc1101_spi_bus}
