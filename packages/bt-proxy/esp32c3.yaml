@@ -16,13 +16,6 @@ esp32:
   variant: esp32c3
   # Extend the watchdog timeout
   watchdog_timeout: 10s # default 5s
-  framework:
-    sdkconfig_options:
-      # @grigi found in testing that these options resulted in better responsiveness
-      # BLE 4.2 is supported by ALL ESP32 boards that have bluetooth, the original and derivatives
-      CONFIG_BT_BLE_42_FEATURES_SUPPORTED: y
-      # Also enable this on any derivative boards (S2, C3 etc) but not the original ESP32
-      CONFIG_BT_BLE_50_FEATURES_SUPPORTED: y
 
 api:
   # Only enable BLE tracking when wifi is up and api is connected

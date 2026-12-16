@@ -21,3 +21,14 @@ packages:
 logger:
  baud_rate: !remove  # re-enable logging over UART
 ```
+
+## Known issues
+
+As of December 2026,
+an ESP-IDF bug can make all new BLE connections fail until the device reboots
+with BLE 5.0 features enabled (`CONFIG_BT_BLE_50_FEATURES_SUPPORTED`)
+alongside the bluetooth proxy.
+Starting with 2026.12.0, ESPHome rejects this combination.
+See [PR #23548][PR-23548] for details.
+
+[PR-23548]: https://github.com/esphome/esphome/pull/23548
