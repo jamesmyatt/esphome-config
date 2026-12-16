@@ -2,6 +2,8 @@ defaults:
   ir_tx_id: ir_tx
   ir_tx_pin: null
 
+api: # for proxy
+
 remote_transmitter:
   - id: ${ir_tx_id}
     pin: ${ir_tx_pin}

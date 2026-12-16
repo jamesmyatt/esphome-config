@@ -1,8 +1,5 @@
 # Based on https://github.com/esphome/bluetooth-proxies/
-#
-# We currently use the defaults to ensure Bluetooth
-# can co-exist with WiFi In the future we may be able to
-# enable the built-in coexistence logic in ESP-IDF
+# and https://github.com/agittins/bermuda/wiki/ESPHome-Configurations
 #
 # With Ethernet-based boards, connection_slots can be increased
 # to 4.
@@ -13,7 +10,7 @@ defaults:
 
 esphome:
   comment: Bluetooth Proxy
-  min_version: 2025.8.0
+  min_version: 2026.8.0 # for dynamic BLE scan window
 
 esp32:
   framework:
@@ -21,13 +18,16 @@ esp32:
 
 api:
 
+logger:
+  baud_rate: 0 # Disable logging via UART, to save CPU + RAM
+
 esp32_ble:
   max_connections: ${connection_slots}
 
 esp32_ble_tracker:
   scan_parameters:
-    active: true
+    active: true # send scan-request packets to gather more info, like device name for some devices
 
 bluetooth_proxy:
-  active: true
+  active: true # allows outbound connections from HA to devices
   connection_slots: ${connection_slots}

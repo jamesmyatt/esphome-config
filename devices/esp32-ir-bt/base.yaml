@@ -12,14 +12,10 @@ packages:
   - !include ../../boards/esp_ir_tr/esp32_ir_tr_wifi_v1_1.yaml
 
 uart:
-  - id: !remove bus_uart0 # Keep for logger
+  - id: !remove bus_uart0 # Not used
 
 sensor:
   - id: temp_internal
     platform: internal_temperature
     name: "Internal Temperature"
     disabled_by_default: true
-
-web_server:
-  include_internal: true
-  version: 2

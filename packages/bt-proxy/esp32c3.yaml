@@ -1,4 +1,5 @@
-# Based on https://github.com/esphome/bluetooth-proxies/blob/main/esp32-generic/esp32-generic-c3.yaml
+# Based on https://github.com/agittins/bermuda/wiki/ESPHome-Configurations#esp32-c3-modules
+# and https://github.com/esphome/bluetooth-proxies/blob/main/esp32-generic/esp32-generic-c3.yaml
 defaults:
   connection_slots: 3
 
@@ -13,7 +14,26 @@ esphome:
 
 esp32:
   variant: esp32c3
-  framework:
-    sdkconfig_options:
-      CONFIG_BT_BLE_42_FEATURES_SUPPORTED: y
-      CONFIG_BT_BLE_50_FEATURES_SUPPORTED: n
+  # Extend the watchdog timeout
+  watchdog_timeout: 10s # default 5s
+
+api:
+  # Only enable BLE tracking when wifi is up and api is connected
+  # Gives single-core ESP32-C3 devices time to manage wifi and authenticate with api
+  on_client_connected:
+    - esp32_ble_tracker.start_scan:
+        continuous: true
+
+  # Disable BLE tracking when there are no api connections live
+  on_client_disconnected:
+    if:
+      condition:
+        not:
+          api.connected:
+      then:
+        - esp32_ble_tracker.stop_scan:
+
+esp32_ble_tracker:
+  scan_parameters:
+    # Don't auto start BLE scanning, we control it in the `api` block's automation
+    continuous: false
