@@ -80,4 +80,5 @@ jobs:
       - name: Compile
         env:
           DEVICE: ${{ matrix.device }}
-        run: uv run --locked esphome compile "$DEVICE"
+        # ESPHome's own uv calls must not pick up this repo's constraints.
+        run: uv run --locked env UV_NO_CONFIG=1 esphome compile "$DEVICE"
