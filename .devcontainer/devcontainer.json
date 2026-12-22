@@ -1,7 +1,7 @@
 {
   "name": "ESPHome",
   // uv's constraints are generated from this image: see esphome-constraints.py.
-  "image": "ghcr.io/esphome/esphome:2026.12.1",
+  "image": "ghcr.io/esphome/esphome:2026.12.2",
   "mounts": [
     "source=esphome-config-platformio,target=/root/.platformio,type=volume",
     "source=esphome-config-cache,target=/root/.cache,type=volume"

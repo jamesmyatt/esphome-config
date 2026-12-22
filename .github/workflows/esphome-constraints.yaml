@@ -42,7 +42,7 @@ jobs:
           git commit -am "Regenerate ESPHome constraints from dev container image"
           git push origin "HEAD:$REF"
 
-      # Pushes made with GITHUB_TOKEN don't trigger workflows, but dispatches do.
+      # PR runs for GITHUB_TOKEN pushes wait for manual approval; dispatched runs don't.
       - name: Run CI on the new commit
         if: steps.check.outputs.stale
         env:
