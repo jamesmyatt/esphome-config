@@ -1,0 +1,24 @@
+{
+  "name": "ESPHome",
+  // Tag must match esphome in uv.lock; see check-esphome-version.py.
+  "image": "ghcr.io/esphome/esphome:2026.11.3",
+  "mounts": [
+    "source=esphome-config-platformio,target=/root/.platformio,type=volume",
+    "source=esphome-config-cache,target=/root/.cache,type=volume"
+  ],
+  "postCreateCommand": "git config --global --add safe.directory ${containerWorkspaceFolder} && uv export --locked --only-group dev --no-emit-project -q | uv pip install --system -r -",
+  "forwardPorts": [6052],
+  "portsAttributes": {
+    "6052": { "label": "ESPHome dashboard", "onAutoForward": "notify" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ESPHome.esphome-vscode",
+        "redhat.vscode-yaml",
+        "editorconfig.editorconfig",
+        "esbenp.prettier-vscode"
+      ]
+    }
+  }
+}

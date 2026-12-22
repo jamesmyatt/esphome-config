@@ -1,6 +1,13 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
+  "packageRules": [
+    {
+      "description": "Keep the dev container image and uv.lock on the same ESPHome",
+      "matchPackageNames": ["esphome", "ghcr.io/esphome/esphome"],
+      "groupName": "ESPHome"
+    }
+  ],
   "pre-commit": {
     "enabled": true
   },
