@@ -23,6 +23,9 @@ wheels/
 # ESPHome
 .esphome/
 
+# Syncthing
+*.sync-conflict-*
+
 # KiCad transients
 *-backups/
 *.kicad_prl
