@@ -2,10 +2,10 @@ repos:
   - repo: local
     hooks:
       - id: esphome-version
-        name: dev container ESPHome matches uv.lock
-        entry: python .devcontainer/check-esphome-version.py
+        name: uv constraints match the dev container image
+        entry: python .devcontainer/esphome-constraints.py --check
         language: python
-        files: ^(uv\.lock|\.devcontainer/.*)$
+        files: ^(pyproject\.toml|\.devcontainer/.*)$
         pass_filenames: false
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
